@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <title>期末實作2 - 換圖功能</title>
+    <meta charset="utf-8">
+    <script>
+    function changeImg() {
+        var imgOld = document.getElementsByTagName("img")[0]; 
+        var parent = imgOld.parentElement;                    
+        var imgNew = document.createElement("img");           
+        
+        if (imgOld.src.match("1.jpg")) {                       
+            imgNew.setAttribute("src", "2.jpg");              
+        }                                                     
+        else {                                                
+            imgNew.setAttribute("src", "1.jpg");              
+        }                                                     
+        
+        imgNew.setAttribute("width", "300");                  
+        imgNew.setAttribute("height", "200");                 
+        imgNew.setAttribute("onclick", "changeImg()");        
+        imgNew.style.cursor = "pointer";                      
+        
+        parent.appendChild(imgNew);                           
+        parent.removeChild(imgOld);                           
+    }
+    </script>
+</head>
+<body>
+
+    <h2>Click the image below to toggle it:</h2>
+    <img src="1.jpg" width="300" height="200" onclick="changeImg()" style="cursor: pointer;">
+
+</body>
+</html>
